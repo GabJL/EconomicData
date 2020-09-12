@@ -85,7 +85,7 @@ def modify_data(df):
     scaler = MinMaxScaler(feature_range=(0, 1))
     values = df.values.astype('float32')
     scaled_values = scaler.fit_transform(values)
-    n_interval = 4
+    n_interval = 3
     df_reframed = series_to_supervised(scaled_values, n_interval, 1)
     return df_reframed, scaler
 
@@ -96,7 +96,7 @@ def _train(df_reframed, scaler, date_times):
     test = df_reframed.values[n_train_records:, :]
     #print('Train shape:', train.shape)
     #print('Test shape:', test.shape)
-    n_interval = 4
+    n_interval = 3
     n_features = 1
     test_date_times = date_times[n_train_records+n_interval:]
     n_obs = n_interval*n_features
@@ -111,8 +111,8 @@ def _train(df_reframed, scaler, date_times):
     print('X_train shape:', X_train.shape)
     print('X_test shape:', X_test.shape)
     model = Sequential()
-    model.add(LSTM(32, return_sequences=True, input_shape=(X_train.shape[1], X_train.shape[2])))
-    model.add(LSTM(24, return_sequences=True))
+    model.add(LSTM(40, return_sequences=True, input_shape=(X_train.shape[1], X_train.shape[2])))
+    model.add(LSTM(20, return_sequences=True))
     model.add(LSTM(12))
     model.add(Dense(1))
     model.compile(loss='mse', optimizer='adam')
